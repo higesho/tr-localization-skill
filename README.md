@@ -1,5 +1,7 @@
 # tr-localization — Turkish game localization patch skill
 
+> A combined edition that covers all 13 languages, with any of them as the source or the target, is at [game-localization-skill](https://github.com/higesho/game-localization-skill). Overview of all editions: https://higesho.github.io/ja/skills/
+
 A guide for building Turkish (tr-TR) translation patches for English PC games, written as a Claude skill (`SKILL.md` plus reference files).
 
 It is derived from [jp-localization-skill](https://github.com/higesho/jp-localization-skill), which collects the techniques, decisions and pitfalls from localizing about 100 English PC games into Japanese, from DOS/DOSBox titles to native Windows games and newer engines (Unity, Unreal, Infinity Engine EE, Electron and others). The engine-level parts (finding text, injection, test harnesses, release checks) carry over directly. Encoding, fonts, case conversion, layout and grammar have been rewritten for Turkish: ç ğ ı İ ö ş ü in cp1254, ISO-8859-9 and CP857, the dotted/dotless i problem, text expansion, vowel harmony and suffixes in runtime-assembled text, and sen/siz register.
