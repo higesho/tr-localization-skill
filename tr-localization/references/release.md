@@ -107,3 +107,21 @@ Distribution itself (hosting, release pages, announcements) is out of scope here
 | Some text still English | Extraction gap (wrong column, misjudged tag, mod package) | Validate column layout, list skipped kinds, scan every package |
 | Garbled text after a movie | GL context recreated | Separate texture-name ranges, rebuild on width check |
 | Text does not fit / disappears | Overflow of a fixed rectangle (Turkish is up to ~30% longer, short labels more) | Shrink, clip, abbreviate, overflow log |
+| The game stops when a conversation or choice screen is closed | File positions inside command arguments were not updated after repacking | Test which arguments are positions; leave every choice screen through its exit |
+| The end of each paragraph is missing in books | No space before the paragraph mark | Break space before the mark; read paragraph ends |
+| An item turns into a different item | A script still uses the source name | Translate names in every script type, or none |
+| The shop freezes | A name lookup without a match loops | Reverse table that covers every name used in scripts |
+| Save names are garbled or saves do not load | A translated default name went through A-series functions | Save, list, load and delete with the default name |
+| The patch does nothing with a mod loader or on some PCs | A compatibility layer loads the system DLL first | Choose another proxy DLL; test with the common mods |
+| The patch does nothing with another DOSBox | A build the patch does not know | Support the official build; list unsupported forks |
+| Text in old saves is garbled after an update | The glyph order changed | Append only |
+
+## More checks before publishing
+- [ ] Opened the text files inside the zip and confirmed that the source text is not in them. If the source is only a lookup key, replace it with a hash. One release had shipped the whole original text until just before publication (Silver).
+- [ ] Confirmed by hash that each bundled font is the freely licensed file, not the one installed with the OS.
+- [ ] Looked at every picture for the page at full size, next to its caption, before uploading.
+- [ ] Read the license agreement of offline games too. Some forbid translation, modification or derived works by name. Report it to the requester and let them decide before anything is published.
+- [ ] For games with online play, the readme says to remove the patch before playing online, or says that online play is untested.
+- [ ] If the file set changed since the last version, the readme tells players which old files to delete.
+- [ ] Listed what was not checked (full playthrough, full screen, other stores, multiplayer) instead of leaving it out.
+- [ ] After uploading, downloaded the published zip and compared its hash.

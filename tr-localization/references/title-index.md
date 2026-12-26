@@ -23,12 +23,17 @@ Use these tables to find earlier work on the same engine or with the same techni
 | inXile DOSBox | Wasteland | Redraw paragraph images, glyph ring |
 | wing32.dll (Win3.x) | Wizardry 7 Gold | Do not translate answer lists |
 | ROM under an emulator | Dragon View (SNES) | Patch the ROM in memory, RAM layout table |
+| Sierra SCI (SCI0 parser, SCI1.1, SCI32) | Quest for Glory 1-4 | Insert strings before the relocation table, rebuild the message map, command picker for the parser, one DLL for four games |
+| MicroProse, New World Computing | Darklands, Planet's Edge | Search-based DOSBox addresses, private copies of the executables, 12-16px overlay |
+| Dynamix | Betrayal at Krondor | Repacked dialogue files, file positions in command arguments |
+| id Software (LZEXE, EGAGRAPH) | Commander Keen 1-5 | Hash lookup, tiles redrawn at 16x16 |
 
 ## Builds from modified source
 | Title | Main techniques |
 |---|---|
 | fheroes2 | Custom text encoding, glyphs generated on demand, GPL source shipped with the release |
 | ScummVM (Xeen) | Modify the engine itself |
+| Orion2 Re (GPL) | `Tr()` at call sites, translated override layer, source included |
 
 ## Windows-native games (proxy DLLs and hooks)
 | Method / engine | Titles |
@@ -54,6 +59,23 @@ Use these tables to find earlier work on the same engine or with the same techni
 | Atlases, movie subtitles, SteamStub | SpellForce 1/2 |
 | RTTI vtables, DirectShow subtitles | Divinity II |
 | Bink IAT subtitles, GL | Knights of the Old Republic 1/2 |
+| Masked pattern search, everything found at startup | Eschalon: Book I/II/III, Queen's Wish 1/2, Two Worlds, X-Tension, X: Beyond the Frontier, X2, X3 |
+| Hooks by export name or import name | Gothic 3, Gothic 3: Forsaken Gods, Rune Classic (Unreal Engine 1), Two Worlds II |
+| ZenGin (wsock32/winmm proxy, compiled script text keyed by source line) | Gothic, Gothic II |
+| DirectDraw + GDI, or OpenGL with bitmap fonts | Geneforge 2-5 |
+| GDI functions replaced through the import table | Return to Krondor, The Longest Journey |
+| Resource API replacement, own line breaking | Sacred Gold |
+| UTF-16 text file merged at load, subtitles over cutscenes | Arx Fatalis |
+| Merged text file at load, bitmap map labels | Divinity: Dragon Commander |
+| Archive directory pointed at virtual data | Dreamfall: The Longest Journey, ArcaniA |
+| SCUMM and its remakes, bundled ScummVM, GrimE | LOOM, Monkey Island 1-4 |
+| Lua engine, subtitles added for voice without text | Battlestations: Midway, Battlestations: Pacific |
+| Own engine, text looked up by hash, image diffs | Capitalism II, Silver, The Quest, Din's Curse, Prince of Qin, Port Royale 2 |
+| Glyph positions stored in saves (append-only order) | Silent Storm, Silent Storm: Sentinels |
+| Asura (.asr text and fonts rebuilt in a cache) | Sniper Elite, Sniper Elite V2 |
+| Override archive built on first launch | HELLGATE: London |
+| Win32 SCI successor, GDI glyphs, movie subtitles | Quest for Glory V |
+| Win32, movie subtitles | Betrayal in Antara |
 
 ## Newer engines
 | Engine | Titles |
@@ -76,3 +98,11 @@ Use these tables to find earlier work on the same engine or with the same techni
 | LEGO TT (ft2 fonts, DAT) | LEGO games |
 | Online games (watch the EULA) | Elite Dangerous |
 | SteamStub, in-memory tables | Mystara HD |
+| Unity IL2CPP, classes and methods found by name | Five Dates, Ten Dates |
+| Unity Mono with Utage (text columns rewritten in memory) | Rail of Mobius |
+| Unity Mono with NGUI (hard-coded English replaced at the wrap stage) | Dreamfall Chapters |
+| KEX remasters and the original engines (console files and pak merged in a cache) | Quake, Quake II |
+| id Tech 3 without code changes (in-memory pk3) | Quake III Arena |
+| Positech engine (official translations folder, Pango) | Democracy 3 |
+| SBCL Lisp image (scripts loaded through the game's own LOAD) | Jettatura |
+| inkle engine (Objective-C, content replaced by index) | Sorcery! 1-4 |

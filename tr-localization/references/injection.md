@@ -117,3 +117,39 @@ For Turkish, relocation is the normal path and in-place replacement is the excep
 - **First find out which videos actually have speech** (HoMM3: 2 of about 240).
 - Turkish subtitle lines are longer and read more slowly; allow two lines per cue and split long cues by time rather than shrinking the font.
 - For the transcription workflow, see translation.md.
+- **Burn Bink subtitles right after the frame is copied.** Bink updates only changed areas, so save the pixels under the subtitle and put them back before the next frame (Escape from Monkey Island). If the copy itself is partial, request a full copy with the copy flag of that Bink version (The Longest Journey).
+- **Look for the game's own subtitle path first.** Some games draw subtitles only when a setting is on, or only when the text language differs from the voice language (X2). If both your subtitles and the game's can appear, hide yours when the game's text arrives (X3).
+- **Skipping a movie may bypass the stop function.** Subtitles then stay on the main menu. Clear them on skip input and on the next scene as well (Two Worlds, X3).
+- **Voice without text.** Transcribe it, translate it, and start the subtitle from the playback call, using the sound's file name and length (Return to Krondor, Arx Fatalis, Battlestations: Midway).
+- **Burned-in captions can move between top and bottom.** Scan extracted frames for the caption colour, then confirm each hit by eye; fire and red scenes give false hits (Gothic 3: Forsaken Gods).
+- **Dialogue choices and "use A with B" sentences may not go through the dialogue path.** Seeing one translated line is not enough; look at each kind on screen (Monkey Island 1 and 3).
+
+## Search-based hooks for native executables
+- **Hold no fixed addresses.** At startup, search the code section for masked byte patterns generated from one known build (a `mksig.py` that writes `sigs.h`). Patterns made only from the Steam build also worked on the GOG build (Eschalon: Book I).
+  - Use the shortest pattern that is unique. Mask the rel32 of call/jmp/jcc, RIP-relative disp32, and immediates that point into the image. Use a hit only when there is exactly one.
+  - Find data through an instruction that reads it: end of the instruction + disp.
+  - capstone reports disp_size 2 for instructions with a 66 prefix. A RIP-relative disp is always 4 bytes; decide by the base register, not by disp_size.
+  - Small functions with no unique pattern can be reached from a call site inside a function that has one, or from a method table.
+- **Names are stronger than patterns.** If the game exports its functions or imports the ones you need, hook by export name or import name (Gothic 3, Rune Classic). For imports by ordinal, look the name up in the export table of that DLL (Gothic).
+- **Find exe strings by their content**, and find references with one pass over the code. A bare "mod=00 rm=101" test gives chance hits (`jne +5` followed by 4 bytes); also check that the opcode takes a memory operand. Replace only when the kinds and number of references match the table made from the known build; otherwise leave that string untranslated (Queen's Wish).
+- **Packed or encrypted executables**: make the patterns from a memory dump of the running game, and install the hooks after unpacking, for example when the first data file is opened or at the first Direct3D call (SpellForce 2, Battlestations: Midway).
+- **Log which patterns were found**, and skip only the feature that depends on a missing one.
+- **Test the search itself**: an environment variable in the test build that ignores every hint, then compare the results with the known addresses.
+
+## Living with compatibility layers, renderers and mods
+- **A compatibility entry can make Windows load the System32 copy of your proxy first**, and the patch is silently ignored. Mod loaders add such entries to the registry (AppCompatFlags\Layers). winmm is affected; wsock32 worked (Gothic II with Union, the original Quake II).
+- **When you change the proxy's file name in an update**, prevent double initialization if the old file is still there, and tell players to delete it.
+- **Replacement renderers may overwrite the draw function after you hook it.** Detect it and chain again. They may also scale each piece of text separately, so pieces placed by x offset overlap; draw from the start of the line instead (Gothic II with the D3D11 renderer).
+- **Other tools use the same DLL names.** dgVoodoo, for example, also has a WinMM.dll. Mention the conflict in the readme.
+- **Games that check their own code**: do not rewrite code. Use the import table, data, or the game's own file override, and tell players to remove the patch for online play (Quake III, Sniper Elite V2).
+
+## Archives, caches and loaders
+- **Point the archive's directory at a virtual area past EOF** and serve it in the ReadFile hook; fix the directory's CRC in memory if there is one (Dreamfall, ArcaniA). The game's files stay untouched.
+- **Use the official language folder if there is one**, redirected to your own folder (Democracy 3, X2).
+- **Text loaders can fail silently above a size.** One parser returned empty strings when a text file held too much two-byte text. Leave the file as it is and replace at the getter (Queen's Wish 2).
+- **Repacking moves offsets, and offsets hide in command arguments.** For each command type, count how often its argument equals the start of a record; a high rate means it is a file position (Betrayal at Krondor).
+- **Data after a relocation table may be dropped after loading.** Insert longer strings before the table and shift it, instead of appending (Quest for Glory, SCI1.1).
+- **Classes loaded before your DLL keep copies of inherited default text** (Unreal Engine 1). Set them again, and keep a draw-time entry as a safety net (Rune Classic).
+- **Inline copies use the length of the source string.** Check comparisons and copies that hold the original length, or the translation is cut (Geneforge 4).
+- **When you can rebuild from source**, wrap the call sites in a `Tr()` function. Replacing literals automatically breaks `std::string` and `char[]` initializers, whose lengths are fixed at compile time (Orion2 Re).
+- **Do not hook an invalid table entry.** Keep the loop over the hook table separate from signatures that are only looked up, or it reads past the end (Capitalism II).

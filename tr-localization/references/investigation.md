@@ -141,3 +141,13 @@ DOSBox internal globals (CallBack_Handlers, cpu_regs, Segs, TLB, the DOS21 handl
 - tdis.py, ledis.py, fdis.py: disassembly
 - dbxmap.py: map DOSBox addresses
 - RAM layout table: prevents buffer overlap (in Dragon View the name buffer overlapped the glyph buffer). Longer Turkish strings make overlaps more likely, so size each buffer for the longest translation.
+
+## More things to settle early
+- **DOSBox segment values.** In the official 0.74-3 build `Segs.val` is a 16-bit array placed 16 bytes before `Segs.phys`; the 0.74 and 0.74-2.1 builds use 32-bit values 32 bytes before it. Detect it at runtime (`val*16 == phys(CS)`). A wrong DS pushed from a hook corrupted memory and gave a black screen (Darklands).
+- **Players replace the bundled DOSBox.** Front ends such as D-Fend bring their own build, and the patch then stays silent. Support the official 0.74-3 as well as the store builds, and list the forks you do not support (Darklands).
+- **Embedded interpreters are an entry point.** A Lisp game could load a script through its own LOAD function (Jettatura); Lua games can be driven from the test harness (Escape from Monkey Island, ArcaniA).
+- **A bundled ScummVM is the real program.** Hook that build, not the original game (The Curse of Monkey Island).
+- **Text the original never shows.** Look for lines that have voice but no text, subtitles that are off by default, and keys the exe refers to but the text files lack (the English game then shows the raw key name). Decide early whether to add them (Return to Krondor, X2, Two Worlds II, Battlestations: Pacific).
+- **One skipped file can hide many lines.** An extractor that rejected any file containing 0x0D dropped a whole tavern text list (World of Xeen). Print the list of rejected files with the reason, and read it.
+- **Collect strings from every script type.** Death scripts of monsters were in a file type the extractor did not know (Eschalon).
+- **Crashes that also happen without the patch.** Launch the untouched game several times before searching your own code; an old system pack crashed the original more than half of the time (Gothic II).

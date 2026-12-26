@@ -124,3 +124,28 @@ Turkish uses single-byte Latin letters in cp1254/ISO-8859-9/CP857 (ç ğ ı ö �
 - **Blur the Steam user name shown on title screens in published images.** Delete captures that contain auth tokens.
 - **If the startup log shows many exceptions, also launch without the patch and compare the count.** If it is the same, the patch is not the cause. In Caves of Qud 2.0.213, a different localization mod from the Workshop broke MutationFactory and produced 2370 exceptions.
 - **If there are several game versions, check the intro text, dialogue and menus on every one.** A translation added for one version can break another (Caves of Qud: a paragraph translation added for the Diaspora beta turned the first sentence of the 2.0.211 intro back into English).
+- **Test folders made of junctions or hard links share the original data.** Do not delete them recursively, and do not write to hard-linked files; remove the links first.
+- **Separate the place the game writes to before the first launch.** An automatic save made during a test overwrote the player's save, and cloud sync replaced the online copy too (Quake II).
+- **steam_appid.txt may belong to the game.** Look before you delete it (The Quest).
+
+## Running the release DLL without disturbing anyone
+- **The release build has no test features, so its window takes the focus** even with SW_SHOWMINNOACTIVE (Prince of Qin). Start it on a separate desktop made with CreateDesktop, and run the capture tool on the same desktop.
+- **Many Direct3D 8/9 and DirectDraw games cannot start on a hidden desktop.** Try it without the patch first, so that you do not hunt a bug that is not yours (ArcaniA, HELLGATE, Battlestations, Sniper Elite). Alternatives:
+  - a window placed off-screen, with the focus given back;
+  - a helper DLL holding only the test tools, injected next to the unchanged release DLL (Battlestations: Midway, Silent Storm);
+  - a test proxy that loads the release DLL under another name and only controls the window (ArcaniA, Betrayal in Antara).
+- **To start without sound or a mode change**, create the process suspended, hold the entry point with `EB FE`, wait for the DLLs, replace the sound, display-mode, gamma and foreground imports with empty functions, then restore the entry point (Escape from Monkey Island).
+- **If the hidden desktop shows only black**, count translated and source strings in memory outside the DLL, with and without the patch (Sniper Elite V2).
+- **Change defaults through data, not code.** Some games check their own code and exit when it is modified.
+- **First launch of a Steam copy** can stop because the install script never ran. Read installScript.vdf and return temporary values to registry reads only in the test build (Two Worlds).
+- **A crashed test process can keep the single-instance mutex**, and then the unpatched game does not start either. At the end, confirm that the original game still launches (Sniper Elite V2).
+
+## Reading the results correctly
+- **Compare with the source-language display.** Missing highlight bands, dropped borders and original glitches are only visible side by side (The Longest Journey, Port Royale 2).
+- **A game that stops when unfocused looks frozen.** Send the activation message inside the process before each input (Capitalism II, Eschalon: Book III).
+- **Send commands from one place at a time.** Two scripts writing the same command file lose commands. For parallel runs give each copy its own folder, window title and command file.
+- **Wait for loading and fades** before a capture or the next key; black screenshots right after a load are normal.
+- **Full screen**: set windowed mode in the config before the first launch. A failed mode change can also save a setting that keeps the game from starting (The Longest Journey).
+- **File names that differ only in case are one file on Windows.** `a_0.png` replaced `A_0.png` and the wrong picture was published (ArcaniA).
+- **Crashes far from the cause**: log the exception address and the return addresses on the stack from a vectored exception handler in the test build (Sacred).
+- **More shortcuts to late scenes**: a plain-text save with the turn counter edited (Democracy 3), a mission table entry copied over the first one (Sniper Elite), the game's own console or script commands (Silent Storm, Gothic).
